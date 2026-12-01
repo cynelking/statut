@@ -116,6 +116,7 @@ export default function App() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    document.querySelector('main')?.scrollTo(0, 0);
   }, [page]);
 
   useEffect(() => {

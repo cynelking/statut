@@ -912,6 +912,7 @@ header.app-header-guest{background:transparent}
 }
 .has-scroll-motion .scroll-reveal{opacity:0;transform:perspective(900px) translateY(28px) rotateX(9deg) scale(.985);transform-origin:50% 100%;transition:opacity .5s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .has-scroll-motion .scroll-reveal.is-in-view{opacity:1;transform:perspective(900px) translateY(0) rotateX(0) scale(1)}
+<<<<<<< HEAD
 .tilt-active{
   transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-3px)!important;
   transition:transform .12s ease-out,box-shadow .2s ease!important;
@@ -920,3 +921,65 @@ header.app-header-guest{background:transparent}
 .landing-hero.tilt-active .landing-visual{transform:translate3d(calc(var(--px,0)*-14px),calc(var(--py,0)*-10px),0) scale(1.02)}
 .landing-hero.tilt-active .landing-copy,.hero.tilt-active .big{transform:translate3d(calc(var(--px,0)*7px),calc(var(--py,0)*5px),0)}
 @media(prefers-reduced-motion:reduce){.tilt-active{transform:none!important}}
+=======
+
+
+/* ===== Style app mobile — fintech premium ===== */
+html{background:
+  radial-gradient(ellipse at 10% 0,color-mix(in srgb,var(--brand) 18%,transparent),transparent 42rem),
+  radial-gradient(ellipse at 100% 62%,color-mix(in srgb,var(--acc) 14%,transparent),transparent 36rem),
+  var(--bg)}
+body{background:transparent}
+button,a,[role=button],label,summary{touch-action:manipulation}
+.card,.ad,.kpi,.landing-role,.landing-benefits,.banner,.stats{border-radius:22px;border-color:color-mix(in srgb,var(--line) 70%,transparent)}
+.hero,.wallet-hero{border-radius:28px;padding:24px 22px;border:0;
+  background:radial-gradient(circle at 92% 8%,rgba(169,217,119,.28),transparent 34%),radial-gradient(circle at 0 100%,rgba(40,125,80,.35),transparent 45%),linear-gradient(135deg,#0B2233,#12403B);
+  box-shadow:0 18px 40px rgba(11,34,51,.28)}
+.hero .big,.wallet-hero h2{font-size:clamp(36px,11vw,46px);letter-spacing:-.045em;line-height:1.05}
+button.p,a.p,.dashboard-primary,.landing-primary,.landing-benefits-cta{min-height:52px;border-radius:16px;font-weight:800;letter-spacing:-.01em}
+input,select,textarea{font-size:16px;min-height:52px;border-radius:14px;background:color-mix(in srgb,var(--soft) 55%,var(--surf));border-color:color-mix(in srgb,var(--line) 80%,transparent)}
+input[type=checkbox],input[type=radio]{min-height:0}
+button.p:active,a.p:active,button.s:active,.iconbtn:active,.lang:active,.profile-shortcuts button:active,.quick:active,.landing-primary:active{transform:scale(.97);filter:brightness(.96);transition:transform .08s ease}
+main>*:not(.scroll-reveal):not(.banner){animation:appPage .3s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes appPage{from{opacity:0;transform:translateY(10px)}}
+@keyframes appFade{from{opacity:0}}
+@keyframes appSheet{from{transform:translateY(100%)}}
+@media(prefers-reduced-motion:reduce){main>*,.sheet,.sheet>div{animation:none!important}}
+
+/* Mobile : coque plein écran (header + contenu défilant + barre basse) */
+@media(max-width:859px){
+  :root{padding-top:0;padding-bottom:0}
+  html{height:100%;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+  body{position:relative;display:flex;flex-direction:column;width:100%;height:100vh;height:100dvh;min-height:0;margin:0;overflow:hidden;
+    overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+  input,textarea,select,.reflink,.adtxt{-webkit-user-select:text;user-select:text}
+  img{-webkit-user-drag:none}
+  html body header.app-header{flex:none;z-index:12}
+  html body header.app-header:not(.app-header-guest){position:relative;top:auto;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 8px;background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+  html body header.app-header-guest{padding:calc(10px + env(safe-area-inset-top,0px)) 16px 8px}
+  html body header.app-header .logo img{width:124px;height:auto;max-width:none}
+  html body main,html body main.app-main-auth{flex:1 1 auto!important;min-height:0;width:100%;max-width:none!important;margin:0!important;
+    padding:8px 16px 28px!important;gap:14px;align-content:start;overflow-x:hidden;overflow-y:auto;
+    -webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;scroll-behavior:smooth;scrollbar-width:none}
+  html body main::-webkit-scrollbar{display:none}
+  html body nav.mobile-nav:not(:empty){position:relative;left:auto;right:auto;bottom:auto;flex:none;z-index:15;display:grid;
+    grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;width:100%;margin:0;
+    padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));border:0;border-top:1px solid var(--line);border-radius:0;
+    background:color-mix(in srgb,var(--surf) 92%,transparent);box-shadow:0 -8px 24px rgba(16,42,61,.06);
+    backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4)}
+  html body nav.mobile-nav:empty{display:none}
+  html body nav.mobile-nav button{position:relative;min-height:54px;gap:4px;border-radius:14px;background:transparent;box-shadow:none;
+    color:var(--mute);font:700 10.5px/1.1 var(--fb);transition:color .15s ease,transform .12s ease}
+  html body nav.mobile-nav button.on{background:transparent;box-shadow:none;color:var(--brand)}
+  html body nav.mobile-nav button.on:before{content:"";position:absolute;top:-6px;left:50%;width:28px;height:3px;margin-left:-14px;border-radius:0 0 4px 4px;background:var(--brand)}
+  html body nav.mobile-nav button svg{width:24px;height:24px;transition:transform .2s cubic-bezier(.2,.9,.3,1.4)}
+  html body nav.mobile-nav button.on svg{transform:translateY(-1px) scale(1.1)}
+  .card:hover,.ad:hover,.kpi:hover,button.p:hover,a.p:hover,button.s:hover,.iconbtn:hover,.lang:hover,.profile-shortcuts button:hover{transform:none;filter:none}
+  button.p:active,a.p:active,button.s:active,.iconbtn:active,.lang:active,.profile-shortcuts button:active,.quick:active,.landing-primary:active{transform:scale(.97);filter:brightness(.96)}
+  .card:active,.ad:active{transform:scale(.99)}
+  .sheet{align-items:flex-end!important;background:rgba(8,18,30,.5);animation:appFade .2s ease}
+  .sheet>div{width:100%;max-width:none;border-radius:28px 28px 0 0!important;padding:10px 18px calc(22px + env(safe-area-inset-bottom,0px));animation:appSheet .34s cubic-bezier(.2,.9,.25,1)}
+  .sheet>div:before{content:"";display:block;width:42px;height:5px;margin:0 auto 14px;border-radius:3px;background:var(--line)}
+  .toast{border-radius:16px}
+}
+>>>>>>> 184c362 (ajoute)

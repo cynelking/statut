@@ -52,7 +52,7 @@ export default function ScrollEffects() {
     };
 
     root.classList.add('has-scroll-motion');
-    window.addEventListener('scroll', updateParallax, { passive: true });
+    window.addEventListener('scroll', updateParallax, { passive: true, capture: true });
     window.addEventListener('resize', updateParallax);
     updateParallax();
 
@@ -60,7 +60,7 @@ export default function ScrollEffects() {
       root.classList.remove('has-scroll-motion');
       mutations.disconnect();
       observer.disconnect();
-      window.removeEventListener('scroll', updateParallax);
+      window.removeEventListener('scroll', updateParallax, true);
       window.removeEventListener('resize', updateParallax);
       if (frame) window.cancelAnimationFrame(frame);
     };

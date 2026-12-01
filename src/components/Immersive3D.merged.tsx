@@ -198,10 +198,17 @@ function initScene(T: T3, canvas: HTMLCanvasElement, reduced: boolean) {
     }
   };
 
-  let targetP = 0, camP = 0, px = 0, py = 0, boost = 0, lastY = window.scrollY;
+  const scroller = () => {
+    const m = document.querySelector('main') as HTMLElement | null;
+    return m && getComputedStyle(m).overflowY === 'auto' ? m : null;
+  };
+  const posY = () => scroller()?.scrollTop ?? window.scrollY;
+  let targetP = 0, camP = 0, px = 0, py = 0, boost = 0, lastY = posY();
   const progress = () => {
-    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    return Math.min(1, Math.max(0, window.scrollY / max));
+    const el = scroller();
+    const max = Math.max(1, el ? el.scrollHeight - el.clientHeight : document.documentElement.scrollHeight - window.innerHeight);
+    return Math.min(1, Math.max(0, posY() / max));
+  };
   };
   const clock = new T.Clock();
   let raf = 0, running = true;
@@ -228,8 +235,9 @@ function initScene(T: T3, canvas: HTMLCanvasElement, reduced: boolean) {
     render();
   };
 
-  const onScroll = () => {
-    const y = window.scrollY;
+  const onScroll = (e: Event) => {
+    if (e.target instanceof HTMLElement && e.target.tagName !== 'MAIN') return;
+    const y = posY();
     boost = Math.max(-0.35, Math.min(0.35, boost + (y - lastY) * 0.0035));
     lastY = y;
     targetP = progress();
@@ -250,7 +258,7 @@ function initScene(T: T3, canvas: HTMLCanvasElement, reduced: boolean) {
     render();
   } else {
     targetP = camP = progress();
-    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true, capture: true });
     window.addEventListener('pointermove', onPointer, { passive: true });
     frame();
   }
@@ -259,7 +267,7 @@ function initScene(T: T3, canvas: HTMLCanvasElement, reduced: boolean) {
     cancelAnimationFrame(raf);
     mo.disconnect();
     window.removeEventListener('resize', onResize);
-    window.removeEventListener('scroll', onScroll);
+    window.removeEventListener('scroll', onScroll, true);
     window.removeEventListener('pointermove', onPointer);
     canvas.removeEventListener('webglcontextlost', onLost);
     geos.forEach((g) => g.dispose());
@@ -345,7 +353,17 @@ export default function Immersive3D() {
       }
     })();
     const stopTilt = reduced ? () => {} : initTilt();
-    return () => { disposed = true; cleanup(); stopTilt(); };
+    const onTap = (e: Event) => {
+      const hit = (e.target as Element | null)?.closest?.('.mobile-nav button, button.p, .iconbtn');
+      if (hit && 'vibrate' in navigator) navigator.vibrate(8);
+    };
+    document.addEventListener('click', onTap, true);
+    return () => {
+      disposed = true;
+      cleanup();
+      stopTilt();
+      document.removeEventListener('click', onTap, true);
+    };
   }, []);
 
   return <canvas ref={ref} className="scene3d" aria-hidden="true" />;
