@@ -204,12 +204,12 @@ function initScene(T: T3, canvas: HTMLCanvasElement, reduced: boolean) {
   };
   const posY = () => scroller()?.scrollTop ?? window.scrollY;
   let targetP = 0, camP = 0, px = 0, py = 0, boost = 0, lastY = posY();
-  const progress = () => {
+    const progress = () => {
     const el = scroller();
     const max = Math.max(1, el ? el.scrollHeight - el.clientHeight : document.documentElement.scrollHeight - window.innerHeight);
     return Math.min(1, Math.max(0, posY() / max));
   };
-  };
+
   const clock = new T.Clock();
   let raf = 0, running = true;
 
