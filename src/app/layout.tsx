@@ -4,6 +4,7 @@ import '@fontsource-variable/sora';
 import './globals.css';
 import { I18n } from '@/lib/i18n';
 import { PwaProvider } from '@/lib/pwa';
+import Immersive3D from '@/components/Immersive3D';
 
 export const metadata: Metadata = {
   title: 'StatutPay',
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="fr">
       <body>
         <I18n><PwaProvider>{children}</PwaProvider></I18n>
+        <Immersive3D />
       </body>
     </html>
   );

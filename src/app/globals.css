@@ -895,3 +895,28 @@ input:focus,select:focus,textarea:focus{
 .proof-stage-heading small{color:var(--mute);font-size:11px;line-height:1.35}
 @keyframes proof-upload-slide{from{transform:translateX(-110%)}to{transform:translateX(250%)}}
 @media(prefers-reduced-motion:reduce){.proof-upload-indicator::after{animation:none;transform:translateX(30%)}}
+
+/* ===== Immersion 3D (visuel uniquement) ===== */
+.scene3d{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
+body{background:
+  radial-gradient(ellipse at 8% 4%,color-mix(in srgb,var(--brand) 14%,transparent),transparent 36rem),
+  radial-gradient(ellipse at 96% 48%,color-mix(in srgb,var(--acc) 12%,transparent),transparent 32rem),
+  radial-gradient(ellipse at 40% 100%,color-mix(in srgb,var(--brand2) 10%,transparent),transparent 30rem),
+  var(--bg)}
+header.app-header-guest{background:transparent}
+.card,.ad,.kpi,.landing-role,.landing-benefits,.banner,.stats,.landing-final,.announcement-feed{
+  background:color-mix(in srgb,var(--surf) 84%,transparent);
+  box-shadow:0 1px 0 color-mix(in srgb,#fff 55%,transparent) inset,var(--elev)}
+@media(min-width:860px){
+  .card,.ad,.kpi,.landing-role,.landing-benefits,.banner,.stats,.landing-final,.announcement-feed{backdrop-filter:blur(10px) saturate(1.25)}
+}
+.has-scroll-motion .scroll-reveal{opacity:0;transform:perspective(900px) translateY(28px) rotateX(9deg) scale(.985);transform-origin:50% 100%;transition:opacity .5s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.has-scroll-motion .scroll-reveal.is-in-view{opacity:1;transform:perspective(900px) translateY(0) rotateX(0) scale(1)}
+.tilt-active{
+  transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-3px)!important;
+  transition:transform .12s ease-out,box-shadow .2s ease!important;
+  box-shadow:var(--elev-hi)!important;will-change:transform}
+.landing-copy,.landing-visual,.hero .big{transition:transform .3s ease}
+.landing-hero.tilt-active .landing-visual{transform:translate3d(calc(var(--px,0)*-14px),calc(var(--py,0)*-10px),0) scale(1.02)}
+.landing-hero.tilt-active .landing-copy,.hero.tilt-active .big{transform:translate3d(calc(var(--px,0)*7px),calc(var(--py,0)*5px),0)}
+@media(prefers-reduced-motion:reduce){.tilt-active{transform:none!important}}
