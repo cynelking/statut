@@ -912,7 +912,7 @@ header.app-header-guest{background:transparent}
 }
 .has-scroll-motion .scroll-reveal{opacity:0;transform:perspective(900px) translateY(28px) rotateX(9deg) scale(.985);transform-origin:50% 100%;transition:opacity .5s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .has-scroll-motion .scroll-reveal.is-in-view{opacity:1;transform:perspective(900px) translateY(0) rotateX(0) scale(1)}
-<<<<<<< HEAD
+
 .tilt-active{
   transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-3px)!important;
   transition:transform .12s ease-out,box-shadow .2s ease!important;
@@ -921,7 +921,7 @@ header.app-header-guest{background:transparent}
 .landing-hero.tilt-active .landing-visual{transform:translate3d(calc(var(--px,0)*-14px),calc(var(--py,0)*-10px),0) scale(1.02)}
 .landing-hero.tilt-active .landing-copy,.hero.tilt-active .big{transform:translate3d(calc(var(--px,0)*7px),calc(var(--py,0)*5px),0)}
 @media(prefers-reduced-motion:reduce){.tilt-active{transform:none!important}}
-=======
+
 
 
 /* ===== Style app mobile — fintech premium ===== */
@@ -982,4 +982,3 @@ main>*:not(.scroll-reveal):not(.banner){animation:appPage .3s cubic-bezier(.2,.8
   .sheet>div:before{content:"";display:block;width:42px;height:5px;margin:0 auto 14px;border-radius:3px;background:var(--line)}
   .toast{border-radius:16px}
 }
->>>>>>> 184c362 (ajoute)
